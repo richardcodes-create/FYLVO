@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Upload Complete — FYLVO</title>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+>
+```
+
+</head>
+
+<body>
+
+```
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            FYLVO
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     UPLOAD SUCCESS
+========================== -->
+
+<main class="result-page">
+
+    <div class="result-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <p class="result-label">
+            UPLOAD COMPLETE
+        </p>
+
+        <h1>
+            Your file is ready.
+        </h1>
+
+        <p class="result-description">
+            Your file has been uploaded successfully.
+            Copy the link below and share it with anyone.
+        </p>
+
+
+        <!-- EXPIRATION -->
+
+        <p class="expiration">
+            ⏳ This link expires in
+            <strong>{{ expiration_text }}</strong>.
+        </p>
+
+
+        <!-- FILE NAME -->
+
+        <div class="file-name">
+            {{ filename }}
+        </div>
+
+
+        <!-- SHARE LINK -->
+
+        <div class="share-box">
+
+            <input
+                type="text"
+                id="shareLink"
+                value="{{ share_link }}"
+                readonly
+            >
+
+            <button
+                type="button"
+                id="copyButton"
+                onclick="copyLink()"
+            >
+                Copy Link
+            </button>
+
+        </div>
+
+
+        <!-- BACK -->
+
+        <a
+            href="{{ url_for('home') }}"
+            class="back-link"
+        >
+            ← Upload another file
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     COPY LINK JAVASCRIPT
+========================== -->
+
+<script>
+
+    function copyLink() {
+
+        const link =
+            document.getElementById("shareLink");
+
+        const button =
+            document.getElementById("copyButton");
+
+
+        if (!link || !button) {
+            return;
+        }
+
+
+        link.select();
+        link.setSelectionRange(0, 99999);
+
+
+        if (navigator.clipboard) {
+
+            navigator.clipboard.writeText(link.value)
+                .then(function () {
+
+                    button.textContent = "Copied!";
+
+                    setTimeout(function () {
+
+                        button.textContent = "Copy Link";
+
+                    }, 2000);
+
+                })
+                .catch(function () {
+
+                    fallbackCopy(link, button);
+
+                });
+
+        } else {
+
+            fallbackCopy(link, button);
+
+        }
+
+    }
+
+
+    function fallbackCopy(link, button) {
+
+        try {
+
+            document.execCommand("copy");
+
+            button.textContent = "Copied!";
+
+            setTimeout(function () {
+
+                button.textContent = "Copy Link";
+
+            }, 2000);
+
+        } catch (error) {
+
+            button.textContent = "Copy manually";
+
+            link.focus();
+            link.select();
+
+        }
+
+    }
+
+</script>
+```
+
+</body>
+
+</html>

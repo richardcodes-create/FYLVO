@@ -1,0 +1,1 @@
+[(0, 'id', 'INTEGER', 0, None, 1), (1, 'username', 'TEXT', 1, None, 0), (2, 'email', 'TEXT', 1, None, 0), (3, 'password', 'TEXT', 1, None, 0)]

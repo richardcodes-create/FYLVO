@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>File Expired — FYLVO</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">FYLVO</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#how-it-works">How It Works</a>
+                <a href="/#features">Features</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="expired-page">
+
+        <div class="expired-card">
+
+            <div class="expired-icon">
+                ×
+            </div>
+
+            <p class="share-label">LINK EXPIRED</p>
+
+            <h1>This file is no longer available.</h1>
+
+            <p>
+                For privacy and security, this FYLVO file has reached
+                its expiration time and can no longer be downloaded.
+            </p>
+
+            <a href="/" class="download-button">
+                Upload a new file
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+                <a href="/" class="footer-logo">FYLVO</a>
+                <p>Share it. Move on.</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FYLVO. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+</html>

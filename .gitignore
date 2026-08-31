@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+fylvo.db
+dbinfo.txt
+usersinfo.txt
+
+uploads/*
+!uploads/.gitkeep
